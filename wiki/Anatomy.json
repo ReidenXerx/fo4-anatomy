@@ -1,0 +1,162 @@
+{
+  "mod": "Anatomy",
+  "name": "Anatomy",
+  "author": "DuduPhudu",
+  "nexus": 109435,
+  "requires": ["Anatomy.esp"],
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Anatomy",
+        "Real genitals for women on CBBE and 3BBB: a vulva, a vaginal canal and an anus that open and move when something touches them. Men on BodyTalk 4 get a working anus too. Plus arousal, with nipples that show it.",
+        "",
+        "# What it adds",
+        "- **Bodies**: Nahka's genitals on your own CBBE, built on your PC, see [[body]]",
+        "- **Scenes**: the penis finds the right opening, the mouth wraps around it, our own sex sounds, see [[scenes]]",
+        "- **Arousal**: from scenes, nudity, watching and companions; nipples follow it, see [[arousal]]",
+        "- **Men (M-M)**: BodyTalk 4's own anus, opened, with the same physics, aim and sounds, see [[scenes]]",
+        "",
+        "# Start here",
+        "- [[install]]: the builder, BodySlide, or the ready-made bodies",
+        "- [[health]]: the health file, when something looks wrong",
+        "- [[compat]]: what works with it and what does not",
+        "- [[settings]]: every MCM option",
+        "",
+        "> The physics behind all of it is the Anatomy Engine: [[AnatomyEngine/overview|its manual]]."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install and build",
+      "text": [
+        "# What you need",
+        "- The Anatomy Engine and Runtime Database, F4SE",
+        "- CBBE 2.7.2 with its BodySlide files, and BodySlide",
+        "- Optional: 3BBB with Skeletal Adjustments for CBBE; BodyTalk 4 with its BodySlide files (men); AAF (scenes); Rapport; LooksMenu; MCM",
+        "",
+        "# Building the body",
+        "1. Install the Anatomy Engine, then Anatomy, with Vortex or MO2.",
+        "2. Run **AnatomyBuilder.exe** once (from the Anatomy page; MO2: add it to MO2's executables, like BodySlide). It builds the body from your own CBBE, skin and skeleton, and stops with a clear message when something does not fit.",
+        "3. In BodySlide build **Anatomy Body** with your preset. Men: **Anatomy Male Body** (or Uncut) instead of BodyTalk4.",
+        "",
+        "> Batch Build: when BodySlide asks which set to build for a file, pick the Anatomy one (Anatomy Body, sets with \"(Anatomy 3BBB)\" in their name, Anatomy Refit 3BBB sets). Plain CBBE there replaces our body with one that has no genitals.",
+        "",
+        "# Can't run the builder?",
+        "Install **Anatomy Bodies (prebuilt)** from the Anatomy page's optional files: CBBE or 3BBB for her, BodyTalk 4 (cut or uncut) for him. They are built at zero sliders with their morphs, so BodyGen and Silhouette still shape every NPC. Let them win the FemaleBody / MaleBody file conflict.",
+        "",
+        "# After changing your skin mod",
+        "Run the AnatomyBuilder again and rebuild Anatomy Body, so the genitals' skin tone matches."
+      ]
+    },
+    {
+      "id": "body",
+      "title": "The body",
+      "text": [
+        "# Genitals that move",
+        "CBBE has closed skin where the genitals should be, and no bones there. Anatomy puts Nahka's vulva and anus on your own CBBE (the rest of the body stays exactly CBBE, so every outfit still fits) and the Anatomy Engine adds the bones while the game runs: no skeleton file is shipped.",
+        "- The labia part around what enters and settle back after.",
+        "- The canal goes deep along the path the penis takes, and its walls wrap round the shaft and close behind it.",
+        "- The inside has its own folds and looks wet near the entrance.",
+        "- The anus has a closed inside: you never see through the body.",
+        "- Thin wet strands stretch between bodies on every pull back, sag and snap.",
+        "",
+        "# Bodies",
+        "- Women: CBBE or 3BBB. Other women's bodies are refused by the builder: the genitals only fit these two.",
+        "- Men: BodyTalk 4. The penis aim needs ZeX - ZaZ Extended Skeleton's penis chain; with another men's skeleton aiming switches itself off.",
+        "- Outfits that fit 3BBB and BodyTalk: [[AnatomyTailor/overview|Anatomy Tailor]]."
+      ]
+    },
+    {
+      "id": "scenes",
+      "title": "In scenes",
+      "text": [
+        "AAF plays the scenes; Anatomy and its engine make the bodies take part.",
+        "",
+        "# The penis finds the opening",
+        "Animations are made for other bodies, so the shaft turns to the opening the scene means and bends along the canal, in any animation pack. It follows the throat when the head tilts back and a gripping hand.",
+        "",
+        "# The mouth",
+        "The lips open to fit what is at them, using the game's own face shapes, and close between strokes.",
+        "",
+        "# Sounds",
+        "Every animation pack's own body sounds are muted in scenes; ours play from how deep and how fast each stroke really is.",
+        "",
+        "# Men (M-M)",
+        "Men on BodyTalk 4 get a real anus, a canal, the same physics as hers, the same aim and sounds.",
+        "",
+        "# With Rapport",
+        "Moans in each partner's own voice, her face and eyes in the scene, and a climax.",
+        "",
+        "> UAP is recommended (Rapport uses its scene trees and climax tags). Extended AAF Patch is incompatible, see [[compat]]."
+      ]
+    },
+    {
+      "id": "arousal",
+      "title": "Arousal",
+      "text": [
+        "Women around you become aroused by what happens near them, and their nipples show it. Every change sits on top of her own body shape and is removed when it passes.",
+        "",
+        "# What arouses her",
+        "- Being in a scene: {setting:Anatomy:bScenes:Sources|On} (the strongest)",
+        "- Watching a scene within about 17 m: {setting:Anatomy:bWatching:Sources|On}",
+        "- Companions' own arousal (Ivy, Overture's desire): {setting:Anatomy:bCompanions:Sources|On}",
+        "- Being naked (nothing in the body slot), a little and slowly: {setting:Anatomy:bNaked:Sources|On}",
+        "",
+        "# How it moves",
+        "- Arousal nipples: {setting:Anatomy:bEnabled:General|On}. Off removes every change from everyone.",
+        "- Nipple response: {setting:Anatomy:fNippleStrength:General|1} (1 the tuned look, 0.5 subtle, 2 exaggerated)",
+        "- Rise speed: {setting:Anatomy:fRiseSpeed:General|1}. At 1 a scene takes her halfway up in 10 s, watching one in 30 s.",
+        "- Fade speed: {setting:Anatomy:fFadeSpeed:General|1}. At 1 she is halfway back a minute after the cause is gone.",
+        "",
+        "> Nipples need LooksMenu. Under heavy armour Silhouette marks, they stay flat."
+      ]
+    },
+    {
+      "id": "health",
+      "title": "When something looks wrong",
+      "text": [
+        "# The health file",
+        "Shortly after every load the engine writes **Anatomy_Health.txt** in Documents\\My Games\\Fallout4\\F4SE. It names the engine, the physics preset, the body and every character it moves. After your first AAF scene it adds who was in it, whether her openings were found, and what to fix when they weren't.",
+        "A message box appears only for a real problem, and says what to do.",
+        "",
+        "# Common finds",
+        "- **No genitals, a closed body**: BodySlide built plain CBBE over Anatomy Body. Rebuild Anatomy Body (see [[install]]).",
+        "- **AnatomyBuilder's output is not in Data**: MO2 put it in Overwrite. Right-click Overwrite > Create Mod, enable it.",
+        "- **A missing or old body morph file (.tri)**: NPC bodies poke through clothes. Tick Build Morphs in BodySlide and build again.",
+        "- **Breasts and butt nailed in place**: a plugin overrides HumanRace and drops the women's skeleton path; the health file names it.",
+        "",
+        "# Reporting a bug",
+        "Post in the Bugs tab with Anatomy_Health.txt, anatomy_ocbpc.log (same folder) and the builder's AnatomyBuilder.log."
+      ]
+    },
+    {
+      "id": "compat",
+      "title": "Compatibility",
+      "text": [
+        "# Works with",
+        "AAF and UAP, LooksMenu, Rapport, Silhouette, Overture, Ivy, BodyTalk 4 men, CBBE HeadRear Absolute Fix, Anatomy Tailor's refits.",
+        "",
+        "# Incompatible",
+        "- **Other physics presets** (MTM / OCBP, MadKita's, Jiggle Physics presets and the like): Anatomy brings its own, made for the body its builder made. Another preset replaces it and breasts and butt move wrong. 3BBB's own preset, which comes with 3BBB, is the exception: keep it.",
+        "- **Another cbp.dll** (OCBPC, Jiggle Physics): let the Anatomy Engine's win.",
+        "- **OCBP LPCE**: replaces the engine's physics; use one or the other.",
+        "- **Extended AAF Patch (EAP)**: the genitals stay closed and the penis stretches.",
+        "- **Animated Fannies**: builds the same body file. Anatomy already includes its vulva and anus; build only Anatomy Body.",
+        "- **Pip-Boy tablet replacers and LMCC**: incompatible without a patch that keeps the women's skeleton path (HumanRace Skeleton Fix, on the Anatomy page).",
+        "- **BodyTalk 3 men**: switch Glans colour off in [[settings]].",
+        "",
+        "> Found another conflict? Tell us in the Bugs tab."
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "mcm": true,
+      "text": [
+        "MCM > Anatomy. Every option, with the value you have set now:"
+      ]
+    }
+  ]
+}

@@ -439,6 +439,9 @@ def files(version):
         # the menu without the debug-scenes page (build_mcm debug=False: Anatomy:DebugScene is a dev script)
         'MCM/Config/Anatomy/config.json': BUILD / 'mcm-release/config.json',
         'MCM/Config/Anatomy/settings.ini': BUILD / 'mcm-release/settings.ini',
+        # the in-game manual for Wiki Framework (Nexus 112143; owner 12-03 "wiki page integration for all our mods"):
+        # a soft integration, nothing reads it without that mod; "mod" = our MCM modName, so it replaces the auto page
+        'WikiFramework/Anatomy.json': ROOT / 'wiki/Anatomy.json',
         'F4SE/Plugins/Anatomy/ocbp.ini': BUILD / 'config/Anatomy/ocbp.ini',
         'F4SE/Plugins/Anatomy/OCBPCollisionConfig.txt': BUILD / 'config/Anatomy/OCBPCollisionConfig.txt',
         # A-46: our own default physics preset and collision, read by the engine only when the player has none
@@ -515,6 +518,7 @@ def engine_files():
         'F4SE/Plugins/fo4-ocbpc - GPL-3.0.txt': FORK / 'COPYING',            # the DLL's licence
         'F4SE/Plugins/fo4-ocbpc - MIT (OCBPC).txt': FORK / 'LICENSE',        # the notice of the code it carries
         'F4SE/Plugins/fo4-ocbpc - third-party notices.txt': NOTICES,        # what is linked into it
+        'WikiFramework/AnatomyEngine.json': ROOT / 'wiki/AnatomyEngine.json',  # Wiki Framework's in-game manual
     }
 
 

@@ -1,0 +1,75 @@
+{
+  "mod": "AnatomyEngine",
+  "name": "Anatomy Engine",
+  "author": "DuduPhudu",
+  "nexus": 109434,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Anatomy Engine",
+        "OCBPC, the body physics with collisions (cbp.dll), extended. Body parts that touch push each other once per frame, and nothing snaps back or shakes. It is the engine under Anatomy and what lets Rapport own the face in a scene.",
+        "",
+        "# On its own",
+        "OCBPC with its collision bug fixed: every OCBPC config collides better with it. Every hook checks the game's code before patching and stays off, logged, on any other build.",
+        "",
+        "# With Anatomy",
+        "Anatomy's config switches these on:",
+        "- Genital bones added under each pelvis while the game runs (no skeleton file shipped)",
+        "- Contact as one smooth tube, so nothing snags along a thrust",
+        "- The penis aimed at the opening the scene means, along the canal, in any animation pack",
+        "- Lips that rest on whatever crosses them, from the game's own mouth shapes",
+        "- Sex sounds from each stroke's real depth and speed",
+        "- The canal walls wrapping the shaft, and wet strands between bodies",
+        "",
+        "# With Rapport",
+        "Rapport's face shows in AAF scenes over the animation's, spoken lines keep their lip sync, and her eyes meet her partner's now and then.",
+        "",
+        "See [[install]], [[health]] and [[compat]]. The genitals themselves: [[Anatomy/overview|Anatomy's manual]]."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# What you need",
+        "- Fallout 4 1.10.163 with F4SE 0.6.23, or the Anniversary Edition 1.11.x with F4SE 0.7.9",
+        "- Runtime Database: one cbp.dll for both games",
+        "",
+        "# Installing",
+        "Install with Vortex or MO2. It replaces cbp.dll: if OCBPC, Jiggle Physics or a physics preset also ships F4SE\\Plugins\\cbp.dll, let this one win.",
+        "",
+        "> With Anatomy, keep Anatomy's own physics settings: another physics preset is incompatible, see [[compat]]."
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health file and logs",
+      "text": [
+        "# Anatomy_Health.txt",
+        "Shortly after every load, in Documents\\My Games\\Fallout4\\F4SE. It names the engine, the preset, the body and the characters it moves; after your first AAF scene it adds who was in it, whether her openings were found, and what to fix when they weren't.",
+        "It also flags a missing or old body morph file (.tri), which makes NPC bodies poke through clothes, and AnatomyBuilder output missing from Data. A message box appears only on a real problem.",
+        "",
+        "# anatomy_ocbpc.log",
+        "Same folder: what was set up, once per run. A relaunch after a crash does not wipe a running game's log.",
+        "",
+        "> Bugs go to the Bugs tab with both files."
+      ]
+    },
+    {
+      "id": "compat",
+      "title": "Compatibility",
+      "text": [
+        "- **Other cbp.dll** (OCBPC, Jiggle Physics, many physics presets): whichever wins decides, and an older one turns every Anatomy feature off. Let this one win.",
+        "- **Other body physics presets** (MTM / OCBP, MadKita's, Jiggle Physics presets and the like), with Anatomy: incompatible. They replace Anatomy's own and breasts and butt move wrong. 3BBB's own preset, which comes with 3BBB, is the exception: keep it.",
+        "- **OCBP LPCE**: a separate physics engine on the same bones. Run one, not both.",
+        "- **High FPS Physics Fix**: set FixOCBPSpeed=false (the engine also undoes it by itself).",
+        "- **Extended AAF Patch (EAP)**: incompatible; the genitals stay closed and the penis stretches.",
+        "- **Pip-Boy tablet replacers, LMCC**: they drop the women's skeleton path; use a patch that keeps it. The health file names the plugin.",
+        "- **Men's skeletons other than ZeX**: the penis aim switches itself off (the log says so).",
+        "- **FSMP (SMP)**: works alongside: SMP for hair and cloth, this engine for the body."
+      ]
+    }
+  ]
+}
