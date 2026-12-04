@@ -124,6 +124,7 @@
         "# Common finds",
         "- **No genitals, a closed body**: BodySlide built plain CBBE over Anatomy Body. Rebuild Anatomy Body (see [[install]]).",
         "- **AnatomyBuilder's output is not in Data**: MO2 put it in Overwrite. Right-click Overwrite > Create Mod, enable it.",
+        "- **BodySlide doesn't list Anatomy Body (MO2)**: BodySlide sits in the game's own Tools folder, outside Data, where MO2's mods never reach. Install BodySlide through MO2 (it lands in Data\\Tools\\BodySlide) and start it from MO2.",
         "- **A missing or old body morph file (.tri)**: NPC bodies poke through clothes. Tick Build Morphs in BodySlide and build again.",
         "- **Breasts and butt nailed in place**: a plugin overrides HumanRace and drops the women's skeleton path; the health file names it.",
         "",
