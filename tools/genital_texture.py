@@ -571,6 +571,14 @@ def main(data=None):
     print(f'AnatomyGenitals.bgsm: the skin material with textures {back[:3]}')
     if problems:
         print('\nFAIL - ' + '; '.join(problems))
+        if any('which the game does not have' in p for p in problems):
+            # dwarfakiin 12-07: Cute Preset (DonJunk) ships this material pointing at Actors/Character/CBBE/...
+            # with no textures there; "back to plain CBBE" did not help because that material still won
+            print(f'\nThe skin material in use comes from {game.describe(SKIN_MATERIAL)}. It names skin textures '
+                  f'that nothing in your load order provides, so it is a leftover from a skin, texture or preset mod '
+                  f'(Cute Preset by DonJunk is one known case). If it is loose, delete or rename that one .bgsm; if '
+                  f'it is in an archive or an MO2 mod, disable that mod or hide the file. Then run the builder '
+                  f'again (MO2: launch it from MO2).')
         sys.exit(1)
     print(f'\nPASS - wrote {ANATOMY_OUT}; outside the genital patch every block of every mip is the skin\'s '
           f'(a map re-encoded whole: within its encoder\'s error there, exact for an uncompressed colour map).')
