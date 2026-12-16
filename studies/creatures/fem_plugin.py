@@ -73,6 +73,47 @@ def zs(s):
     return s.encode('latin1') + b'\0'
 
 
+def strings(master):
+    """{id: text} of a localized master's _en.STRINGS (loose Data/Strings first, else its BA2s, read by seeking).
+    12-16 Meebsy ("Broken names", Immersive Dogs 1.1.1): the twins kept the masters' 4-byte string ids in FULL while
+    our plugins are not localized, so the game read those ids as text (garbage names; xEdit: unused data)."""
+    import zlib
+    stem = master.rsplit('.', 1)[0]
+    want = f'strings\\{stem}_en.strings'.lower()
+    raw = None
+    loose = DATA / 'Strings' / f'{stem}_en.STRINGS'
+    if loose.is_file():
+        raw = loose.read_bytes()
+    for ba2 in (f'{stem} - Interface.ba2', f'{stem} - Main.ba2', f'{stem} - Localization.ba2'):
+        if raw is not None or not (DATA / ba2).is_file():
+            continue
+        with open(DATA / ba2, 'rb') as f:
+            magic, _, typ, count, names_at = struct.unpack('<4sI4sIQ', f.read(24))
+            if magic != b'BTDX' or typ != b'GNRL':
+                continue
+            recs = [struct.unpack('<I4sIIQIII', f.read(36)) for _ in range(count)]
+            f.seek(names_at)
+            for r in recs:
+                n = struct.unpack('<H', f.read(2))[0]
+                if f.read(n).decode('latin1').lower().replace('/', '\\') == want:
+                    here = f.tell()
+                    f.seek(r[4])
+                    data = f.read(r[5] or r[6])
+                    raw = zlib.decompress(data) if r[5] else data
+                    f.seek(here)
+                    break
+    if raw is None:
+        raise SystemExit(f'no {stem}_en.STRINGS for {master}: its names cannot be resolved')
+    count, _ = struct.unpack_from('<II', raw, 0)
+    base = 8 + 8 * count
+    out = {}
+    for k in range(count):
+        sid, off = struct.unpack_from('<II', raw, 8 + 8 * k)
+        end = raw.index(b'\0', base + off)
+        out[sid] = raw[base + off:end].decode('cp1252', 'replace')
+    return out
+
+
 class Load:
     """the masters in order; every form id kept in THIS plugin's numbering (master index = position here)"""
 
@@ -83,11 +124,17 @@ class Load:
             p = esl.Plugin(DATA / m)
             remap = {j: masters.index(pm) for j, pm in enumerate(p.masters)}
             remap[p.own] = i
+            text = strings(m) if p.flags & 0x80 else None          # localized: FULL/SHRT hold string ids
             for r in p.records:
                 if r[0] != 'R' or r[2] not in ('NPC_', 'LVLN', 'ARMA', 'ARMO'):
                     continue
                 fid = (remap[r[3] >> 24] << 24) | (r[3] & 0xFFFFFF)
-                self.rec[fid] = (r[2], r[4] & ~0x40000, self.fix(subs(p.body(r)), remap, r[2]))
+                sl = self.fix(subs(p.body(r)), remap, r[2])
+                if text is not None:
+                    for s in sl:
+                        if s[0] in (b'FULL', b'SHRT') and len(s[1]) == 4:
+                            s[1] = zs(text.get(u32(s[1]), ''))
+                self.rec[fid] = (r[2], r[4] & ~0x40000, sl)
 
     @staticmethod
     def fix(sl, remap, typ):
