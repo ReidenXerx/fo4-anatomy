@@ -710,7 +710,9 @@ def fomod_std(version, title, spec, stage):
         x += step(name, 'Read this', option, desc, None, vis)
     for plugins, name, option, desc in spec.get('conflicts', []):       # shown only when one of them is ACTIVE
         vis = ('\n      <visible><dependencies operator="Or">'
-               + ''.join(present(p) for p in plugins)
+               # Active only: a <dependencies> nested inside <visible> showed a note without its plugin in Vortex
+               # (fo4-refit esl_pack, Fallout-collection 2026-10-18); a note for a ticked conflict is enough
+               + ''.join(f'<fileDependency file="{escape(p)}" state="Active"/>' for p in plugins)
                + '</dependencies></visible>')
         x += step(name, 'Read this', option, desc, None, vis)
     x += '  </installSteps>\n</config>\n'
