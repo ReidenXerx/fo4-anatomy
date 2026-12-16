@@ -9,6 +9,13 @@ import sys
 import tempfile
 from xml.sax.saxutils import escape
 
+
+def present(plugin):
+    """FOMOD check: the plugin installed, ticked or not (collections tick plugins only at the end)"""
+    return (f'<dependencies operator="Or"><fileDependency file="{plugin}" state="Active"/>'
+            f'<fileDependency file="{plugin}" state="Inactive"/></dependencies>')
+
+
 from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -106,7 +113,7 @@ def build(key, out, version='1.1.0'):
         else:
             cond += ('      <pattern>\n        <dependencies operator="And">\n'
                      '          <flagDependency flag="female" value="On"/>\n'
-                     f'          <fileDependency file="{master}" state="Active"/>\n        </dependencies>\n'
+                     f'          {present(master)}\n        </dependencies>\n'
                      f'        <files>\n          <folder source="Female\\{stem}" destination="" priority="1"/>\n'
                      '        </files>\n      </pattern>\n')
     opt = option(f['step'], f['desc'], 'fomod/images/female.jpg',

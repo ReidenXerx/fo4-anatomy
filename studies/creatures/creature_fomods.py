@@ -11,6 +11,13 @@ import sys
 import tempfile
 from xml.sax.saxutils import escape
 
+
+def present(plugin):
+    """FOMOD check: the plugin installed, ticked or not (collections tick plugins only at the end)"""
+    return (f'<dependencies operator="Or"><fileDependency file="{plugin}" state="Active"/>'
+            f'<fileDependency file="{plugin}" state="Inactive"/></dependencies>')
+
+
 from PIL import Image
 
 C = pathlib.Path(r'D:\F4Output\creatures')
@@ -135,7 +142,7 @@ def build(key, m, out):
         shutil.copyfile(m['uap_plugin'], stage / 'Plugin/UAP' / m['plugin'])
         req += f'    <file source="Plugin\\Plain\\{m["plugin"]}" destination="{m["plugin"]}" priority="1"/>\n'
         cond = ('  <conditionalFileInstalls>\n    <patterns>\n      <pattern>\n        <dependencies operator="And">\n'
-                f'          <fileDependency file="{m["uap_master"]}" state="Active"/>\n        </dependencies>\n'
+                f'          {present(m["uap_master"])}\n        </dependencies>\n'
                 f'        <files>\n          <file source="Plugin\\UAP\\{m["plugin"]}" destination="{m["plugin"]}" '
                 'priority="2"/>\n        </files>\n      </pattern>\n    </patterns>\n  </conditionalFileInstalls>\n')
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '

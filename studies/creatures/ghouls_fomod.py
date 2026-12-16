@@ -77,8 +77,15 @@ for i, (fname, desc, src) in enumerate(FEATURES):
 shutil.copyfile(imgs / 'feature2.jpg', imgs / 'banner.jpg')
 Image.open(imgs / 'feature2.jpg').save(stage / 'fomod/screenshot.png')
 from xml.sax.saxutils import escape  # noqa: E402
+
+
+def present(plugin):
+    """FOMOD check: the plugin installed, ticked or not (collections tick plugins only at the end)"""
+    return (f'<dependencies operator="Or"><fileDependency file="{plugin}" state="Active"/>'
+            f'<fileDependency file="{plugin}" state="Inactive"/></dependencies>')
+
 cond = ('  <conditionalFileInstalls>\n    <patterns>\n      <pattern>\n        <dependencies operator="And">\n'
-        '          <fileDependency file="ErectionFix_SilverPerv.esp" state="Active"/>\n        </dependencies>\n'
+        '          ' + present('ErectionFix_SilverPerv.esp') + '\n        </dependencies>\n'
         f'        <files>\n          <file source="Optional\\UAPWithered\\{WITHERED.name}" destination="{WITHERED.name}" '
         'priority="1"/>\n        </files>\n      </pattern>\n    </patterns>\n  </conditionalFileInstalls>\n')
 xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '

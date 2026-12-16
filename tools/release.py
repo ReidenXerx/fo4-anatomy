@@ -51,7 +51,8 @@ BUILD = ROOT / 'build'
 FORK = ROOT.parent / 'fo4-ocbpc'
 NAME = 'Anatomy'                                            # file names: Anatomy.esp, the archive
 TITLE = 'Anatomy - CBBE Genitals, Physics and Arousal'     # the Nexus page's title (owner's poll)
-AUTHOR = 'ReidenXerx'
+AUTHOR = 'ReidenXerx'                                     # exe VERSIONINFO (changing it re-rolls AV ML scans)
+FOMOD_AUTHOR = 'DuduPhudu'                                # credits rule (alasdairn 10-20, Dudu 11-16)
 FORK_URL = 'https://github.com/ReidenXerx/fo4-ocbpc'      # its public source, F4SE's rule
 ANATOMY_URL = 'https://github.com/ReidenXerx/fo4-anatomy'
 ENGINE = 'fo4-ocbpc'                                        # the engine's archive name
@@ -669,9 +670,18 @@ def card(name, dest):
     return f'fomod/images/{dest.name}'
 
 
+def present(plugin):
+    """a FOMOD check that a plugin is installed, ticked or not: collections tick their plugins only at the end, so an
+    Active-only check refuses installs mid-collection (Ivy Rev 29) and MO2 then shows only "Installer Prerequisites
+    not fulfilled" (Rapport 12-16, Drsmike on HumanRace Skeleton Fix)"""
+    e = escape(plugin)
+    return (f'<dependencies operator="Or"><fileDependency file="{e}" state="Active"/>'
+            f'<fileDependency file="{e}" state="Inactive"/></dependencies>')
+
+
 def fomod_std(version, title, spec, stage):
     """info.xml and ModuleConfig.xml per the standard; the cards are written into stage/fomod/images"""
-    info = (f'<?xml version="1.0" encoding="UTF-8"?>\n<fomod>\n    <Name>{escape(title)}</Name>\n    <Author>{AUTHOR}</Author>\n'
+    info = (f'<?xml version="1.0" encoding="UTF-8"?>\n<fomod>\n    <Name>{escape(title)}</Name>\n    <Author>{FOMOD_AUTHOR}</Author>\n'
             f'    <Version>{version}</Version>\n</fomod>\n')
     img = lambda n: card(n, stage / 'fomod/images' / n)
 
@@ -688,7 +698,7 @@ def fomod_std(version, title, spec, stage):
          f'  <moduleName>{escape(title)}</moduleName>\n  <moduleImage path="{first}"/>\n')
     if spec['hard']:
         x += ('  <moduleDependencies operator="And">\n' + ''.join(
-            f'    <fileDependency file="{escape(h)}" state="Active"/>\n' for h in spec['hard']) + '  </moduleDependencies>\n')
+            f'    {present(h)}\n' for h in spec['hard']) + '  </moduleDependencies>\n')
     x += '  <requiredInstallFiles>\n    <folder source="Data" destination="" priority="0"/>\n  </requiredInstallFiles>\n'
     x += '  <installSteps order="Explicit">\n'
     x += step('Checking your setup', 'Your setup', 'Your setup', '\n'.join(spec['setup']), first)
@@ -700,7 +710,7 @@ def fomod_std(version, title, spec, stage):
         x += step(name, 'Read this', option, desc, None, vis)
     for plugins, name, option, desc in spec.get('conflicts', []):       # shown only when one of them is ACTIVE
         vis = ('\n      <visible><dependencies operator="Or">'
-               + ''.join(f'<fileDependency file="{escape(p)}" state="Active"/>' for p in plugins)
+               + ''.join(present(p) for p in plugins)
                + '</dependencies></visible>')
         x += step(name, 'Read this', option, desc, None, vis)
     x += '  </installSteps>\n</config>\n'

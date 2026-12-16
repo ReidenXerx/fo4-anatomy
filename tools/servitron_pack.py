@@ -18,6 +18,13 @@ import sys
 
 from PIL import Image
 
+
+def present(plugin):
+    """FOMOD check: the plugin installed, ticked or not (collections tick plugins only at the end)"""
+    return (f'<dependencies operator="Or"><fileDependency file="{plugin}" state="Active"/>'
+            f'<fileDependency file="{plugin}" state="Inactive"/></dependencies>')
+
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRV = pathlib.Path(r'D:\F4Output\servitron')
 OUT = pathlib.Path(r'D:\F4Output\ServitronPack')
@@ -196,9 +203,9 @@ def module_config(version):
             'xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">\n'
             f'  <moduleName>{NAME} {version}</moduleName>\n  <moduleImage path="fomod/images/banner.jpg"/>\n'
             '  <moduleDependencies operator="And">\n'
-            '    <fileDependency file="Servitron.esm" state="Active"/>\n'
-            '    <fileDependency file="AAF.esm" state="Active"/>\n'
-            '    <fileDependency file="Anatomy.esp" state="Active"/>\n  </moduleDependencies>\n'
+            '    ' + present('Servitron.esm') + '\n'
+            '    ' + present('AAF.esm') + '\n'
+            '    ' + present('Anatomy.esp') + '\n  </moduleDependencies>\n'
             '  <requiredInstallFiles>\n    <folder source="Core" destination="" priority="0"/>\n'
             '  </requiredInstallFiles>\n  <installSteps order="Explicit">\n' + steps + body + '  </installSteps>\n</config>\n')
 

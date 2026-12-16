@@ -59,8 +59,8 @@ def config(images):
     x = ('<?xml version="1.0" encoding="UTF-8"?>\n<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
          'xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">\n'
          f'  <moduleName>{escape(TITLE)}</moduleName>\n  <moduleImage path="{images["setup"]}"/>\n'
-         '  <moduleDependencies operator="And">\n    <fileDependency file="Anatomy.esp" state="Active"/>\n'
-         '    <fileDependency file="CBBE.esp" state="Active"/>\n  </moduleDependencies>\n'
+         '  <moduleDependencies operator="And">\n    ' + rel.present('Anatomy.esp') + '\n'
+         '    ' + rel.present('CBBE.esp') + '\n  </moduleDependencies>\n'
          '  <installSteps order="Explicit">\n'
          '    <installStep name="Checking your setup">\n      <optionalFileGroups order="Explicit">\n'
          '        <group name="Your setup" type="SelectAll">\n          <plugins order="Explicit">\n'
@@ -90,7 +90,7 @@ def main():
         images = {k: rel.card(c, work / 'fomod/images' / c) for k, c in
                   (('setup', 'anatomy-pipeline.jpg'), ('women', 'anatomy-rig.jpg'), ('men', 'anatomy-mm.jpg'))}
         (work / 'fomod/info.xml').write_text(
-            f'<?xml version="1.0" encoding="UTF-8"?>\n<fomod>\n    <Name>{escape(TITLE)}</Name>\n    <Author>{rel.AUTHOR}'
+            f'<?xml version="1.0" encoding="UTF-8"?>\n<fomod>\n    <Name>{escape(TITLE)}</Name>\n    <Author>{rel.FOMOD_AUTHOR}'
             f'</Author>\n    <Version>{a.version}</Version>\n</fomod>\n', encoding='utf-8')
         (work / 'fomod/ModuleConfig.xml').write_bytes(b'\xef\xbb\xbf' + config(images).encode('utf-8'))
         out = rel.BUILD / 'release' / f'{TITLE} - {a.version}.7z'
