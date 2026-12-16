@@ -18,6 +18,10 @@ import sys
 
 from PIL import Image
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import nif  # noqa: E402
+import nif_orphans  # noqa: E402
+
 
 def present(plugin):
     """FOMOD check: the plugin installed, ticked or not (collections tick plugins only at the end)"""
@@ -104,7 +108,12 @@ def ilham(core, options, put):
     srv_meshes = ILHAM_SRV / 'meshes/Servitron'
     textures = set()
     for name in ILHAM_HEADS:
-        put(srv_meshes / name, core / 'Meshes/Servitron' / name)
+        # 12-16 (bug 1186643): the 11-28 export left AnatSrvMouth_R parentless -> Robot Workbench CTD; the root adopts it
+        out = core / 'Meshes/Servitron' / name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(nif_orphans.adopted(nif.Nif(srv_meshes / name)))
+        if nif_orphans.orphans(nif.Nif(out)):
+            raise SystemExit(f'{out}: orphan nodes left')
         textures |= set(re.findall(rb'textures\\Anatomy\\Servitron\\Ilham\\[\w\\]+\.dds', (srv_meshes / name).read_bytes(),
                                    re.I))
     for t in sorted(textures):
