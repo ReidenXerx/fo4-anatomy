@@ -157,6 +157,8 @@
       "title": "Settings",
       "mcm": true,
       "text": [
+        "MCM > Anatomy > Physics tunes how the body moves: bounce (how far), stiffness (how fast it springs back) and damping (how quickly it settles) for breasts, butt, belly and thighs. 1 is the physics preset as it is; a change applies when you close the menu. The genitals are not affected. It needs the Anatomy Engine 1.2.40 or newer.",
+        "",
         "MCM > Anatomy. Every option, with the value you have set now:"
       ]
     }
