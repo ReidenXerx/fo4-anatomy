@@ -186,7 +186,7 @@ def regen(home, out):
         run = subprocess.run(cmd, cwd=home, capture_output=True, text=True, timeout=14400)
         text = log.read_text(encoding='utf-8', errors='replace') if log.exists() else ''
         shutil.copy2(log, out / f'Log_BS_{sex}.txt') if log.exists() else None
-        ok = 'All group build sets processed successfully!' in text
+        ok = any(f'All {k} build sets processed successfully!' in text for k in ('group', 'command-line'))  # 6.x says 'command-line'
         errors = [line for line in text.splitlines() if '[1]' in line or 'rror' in line or 'ailed' in line]
         results[sex] = (run.returncode, ok, errors)
         print(f"{sex}: BodySlide exit {run.returncode}; {'all sets built' if ok else 'NOT all built'}; "
