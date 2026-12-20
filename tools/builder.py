@@ -111,9 +111,15 @@ class Tee(io.TextIOBase):
         self.streams = streams
 
     def write(self, s):
-        for st in self.streams:
-            st.write(s)
-            st.flush()
+        # the log is the LAST stream and written first: a console that fails (a Proton player, 12-20: the window
+        # closed after stage 9 with no error in the log) must not take the log, or the traceback, down with it
+        for st in reversed(self.streams):
+            try:
+                st.write(s)
+                st.flush()
+            except (OSError, ValueError, UnicodeError):
+                if st is self.streams[-1]:
+                    raise
         return len(s)
 
 
@@ -199,7 +205,9 @@ def main():
     log = open(log_path, 'w', encoding='utf-8')
     sys.stdout = Tee(sys.__stdout__, log)
     sys.stderr = Tee(sys.__stderr__, log)
-    work = pathlib.Path(tempfile.mkdtemp(prefix='AnatomyBuilder-'))
+    import faulthandler
+    faulthandler.enable(file=log)                       # a native crash (Wine, numpy, Pillow) leaves its stack in the log
+    work =pathlib.Path(tempfile.mkdtemp(prefix='AnatomyBuilder-'))
     ok = False
     try:
         print(f'Anatomy Builder {own_version()} ({time.strftime("%Y-%m-%d %H:%M")}); log: {log_path}')
@@ -450,6 +458,7 @@ def main():
         elif not ok:
             print(f'(work folder kept for a bug report: {work})')
         sys.stdout, sys.stderr = sys.__stdout__, sys.__stderr__
+        faulthandler.disable()
         log.close()
     if FROZEN and sys.stdin is not None and sys.stdin.isatty():
         try:                                            # a double-clicked window would close unread;
