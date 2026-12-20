@@ -1,0 +1,43 @@
+{
+  "mod": "ImmersiveGhouls",
+  "name": "Immersive Ghouls - Rotten Skin and Anatomical Genitals",
+  "version": "1.0.1",
+  "author": "DuduPhudu",
+  "nexus": 111185,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Immersive Ghouls",
+        "Rotten Skin and Anatomical Genitals.",
+        "",
+        "## Feral ghoul genitals",
+        "Male ferals: a short, rotted stump with a torn, raw end. Female ferals: a sunken vulva with dark-red flesh between the labia, and breasts sagging under the wasted muscle. Every feral variant: withered, bloated and glowing ones included, each in its own skin.",
+        "",
+        "## Rotten ghoul skin",
+        "Ghoul skin made far more diseased: necrotic bruising, jaundiced blotches, skin sloughed off to raw meat with blackened edges, weeping sores, pustules, veins and fissures. One 3D pattern across body, hands, head and rear head, so every seam matches. NPC faces keep their baked look at the face edge. Made by Anatomy's builder from your own installed ghoul textures.",
+        "",
+        "## Ghoul women's genitals",
+        "Ghoul women's genitals in ghoul skin instead of healthy human skin: the genital texture takes the ghoul body's tone, with the same rot, and necrotic maroon where it was pink. Your own Anatomy body; only its genital material is swapped on ghouls.",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- Feral ghoul genitals: need nothing else; they install from this package.",
+        "- Anatomy: the rotten ghoul skin and the ghoul women's genitals are made on your PC by Anatomy's builder (AnatomyBuilder.exe) from the ghoul textures YOU have installed. After installing this mod, run the builder again, then enable \"Anatomy Ghoul Skin.esp\" in your mod manager.",
+        "- CBBE and \"CBBE HeadRear Absolute Fix\" (Nexus 107187): the women's rotten skin is painted on the CBBE ghoul texture that fix installs. Without it the builder makes the men's, hands and faces only.",
+        "- The builder's ghoul step takes about 5 minutes and about 2 GB of memory at its default 2K size.",
+        "- UAP's ErectionFix_SilverPerv.esp: optional - when it is active, this installer adds the patch for its withered ferals.",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}

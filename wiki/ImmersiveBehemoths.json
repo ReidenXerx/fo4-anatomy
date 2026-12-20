@@ -1,0 +1,33 @@
+{
+  "mod": "ImmersiveBehemoths",
+  "name": "Immersive Behemoths - Anatomical Genitals",
+  "version": "1.0.1",
+  "author": "DuduPhudu",
+  "nexus": 111175,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Immersive Behemoths",
+        "Anatomical Genitals.",
+        "",
+        "## Behemoth genitals",
+        "The behemoth without its loincloth: the vanilla body, with a heavy shaft hanging from the pubis and a two-lobed sack behind it, in the lower body's own skin.",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- Install after any other mod that replaces the same creature body (UAP included): ours replaces its mesh at the same path.",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}

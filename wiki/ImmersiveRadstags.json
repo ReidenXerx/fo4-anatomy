@@ -1,0 +1,36 @@
+{
+  "mod": "ImmersiveRadstags",
+  "name": "Immersive Radstags - Anatomical Genitals",
+  "version": "1.1.2",
+  "author": "DuduPhudu",
+  "nexus": 111177,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Immersive Radstags",
+        "Anatomical Genitals.",
+        "",
+        "## Radstag genitals",
+        "A thin, pointed deer penis and a furred scrotum in the radstag's belly fur. The nude radstag carries it erect. Penis positions measured from darthroman's creature meshes (credit: darthroman).",
+        "",
+        "## Female radstags",
+        "The radstag does the game already spawns get a vulva and a four-teat udder between the hind legs. Fawns are left as they are.",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- Install after any other mod that replaces the same creature body (UAP included): ours replaces its mesh at the same path.",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}

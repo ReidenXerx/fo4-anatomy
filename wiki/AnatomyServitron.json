@@ -1,0 +1,56 @@
+{
+  "mod": "AnatomyServitron",
+  "name": "Anatomy Servitron - Engineered Robot Bodies",
+  "version": "1.1.2",
+  "author": "DuduPhudu",
+  "nexus": 109862,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Anatomy Servitron",
+        "Engineered Robot Bodies.",
+        "",
+        "## Her own rubber rings and canals",
+        "Servitron's Rubber abdomens keep their own vagina and anus, now rigged: the rubber rings stretch round whatever enters, the canals wrap the shaft inside, and the Anatomy Engine aims the penis into them in every AAF animation. Each ring opens whole and the suit round it takes the stretch, so the rubber keeps its shape however wide it opens.",
+        "",
+        "## Latex breasts in a machined socket",
+        "The Boobs torsos get rubber breasts: a latex areola with a satin finish and a metal-capped nipple, seated in the chest by a polished metal bead, where the suit's own fabric takes over. The suit is pushed back so no armour plate cuts through them, and they jiggle with your physics preset.",
+        "",
+        "## A male module at the Robot Workbench",
+        "Two new abdomens, \"GITS Rubber (Male)\" and \"Wetsuit Rubber (Male)\": the vagina sealed, the anus kept, and a segmented latex penis with a flared base, rigged to the skeleton's penis bones so animations and the engine's aim drive it. A Rubber abdomen makes her a woman to AAF, a Male one a man, and a closed suit keeps the robot out of scenes. Change it at the workbench any time.",
+        "",
+        "## Ilham's penis and heads",
+        "By ilhamitaa24 and kassarawi. Two more male abdomens, \"GITS Rubber (Male, Ilham)\" and \"Wetsuit Rubber (Male, Ilham)\", with her segmented robot penis, rigged like ours. And her head in four paint jobs (\"Head - Ilham\", \"(Ada)\", \"(Vex)\", \"(Nuke)\"): its lower face panel slides open while the robot talks or takes a penis in its mouth, and in combat it opens and fires an Assaultron face laser. All at the Robot Workbench.",
+        "",
+        "## CBBE",
+        "For a CBBE physics preset (one breast bone a side). Replaces the projects of Servitron's own BodySlide sets; build them in BodySlide (the \"Servitron\" preset fits). Needs Servitron Physics Fix (Nexus 93993) for the penis bones.",
+        "",
+        "## 3BBB (Anatomy)",
+        "For a 3BBB physics preset, Anatomy's 3BBB body and Ivy. The \"(Anatomy 3BBB)\" sets in BodySlide (build those, not Servitron's own torsos: theirs are CBBE and do not jiggle on a 3BBB preset), and Servitron Physics Fix's skeleton with 3BBB's breast and butt bones added, so the breasts and butt jiggle; Physics Fix itself is not needed with this option. Also 3BBB versions of Servitron's Bunny and French Maid outfits.",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- Servitron.esm",
+        "- AAF.esm",
+        "- Anatomy.esp",
+        "- Anatomy Engine 1.2.37 or newer: aims, opens and wraps, slides Ilham's mouth panel; Nexus 109434",
+        "- Anatomy 1.2.9 or newer: decides each robot's sex, drives Ilham's mouth panel; Nexus 109435",
+        "- Servitron - BodySlide Files: the projects ours replace; Nexus 32801",
+        "- Servitron Physics Fix (CBBE option only): its skeleton has the penis bones; the 3BBB option ships that skeleton with 3BBB's bones added, so it is not needed there; Nexus 93993",
+        "- BodySlide and Outfit Studio: build the Servitron sets after installing; Nexus 25",
+        "- Rapport (recommended): keeps her mouth out of scenes, a robot has none; Nexus 109219",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}

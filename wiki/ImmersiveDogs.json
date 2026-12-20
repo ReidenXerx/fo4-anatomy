@@ -1,0 +1,37 @@
+{
+  "mod": "ImmersiveDogs",
+  "name": "Immersive Dogs - Anatomical Genitals",
+  "version": "1.1.3",
+  "author": "DuduPhudu",
+  "nexus": 111173,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Immersive Dogs",
+        "Anatomical Genitals.",
+        "",
+        "## Sheath, penis and knot",
+        "A furred sheath on the belly, a red canine penis with a knot. At rest it stays in the sheath; erect it slides out, the knot swells at the base. Dogmeat, raider dogs, vicious dogs and pack leaders, Far Harbor wolves, FEV hounds - each in its own fur. Penis positions measured from UAP's meshes (credit: UAP).",
+        "",
+        "## Female dogs, wolves and FEV hounds",
+        "Half of the raider dogs, vicious dogs, pack leaders, FEV hounds and Far Harbor wolves that spawn are now female: a vulva under the tail and a row of teats along the belly, in each animal's own fur. The wolves need Far Harbor.",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- Install after any other mod that replaces the same creature body (UAP included): ours replaces its mesh at the same path.",
+        "- RobCo Patcher: it adds the female creatures to the spawn lists. Without it the female models still apply to creatures that are already female, but no new females spawn.",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}

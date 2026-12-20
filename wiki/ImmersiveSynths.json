@@ -1,0 +1,34 @@
+{
+  "mod": "ImmersiveSynths",
+  "name": "Immersive Synths - Anatomical Genitals for Nick and Gen 2 Synths",
+  "version": "1.0.1",
+  "author": "DuduPhudu",
+  "nexus": 111179,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Immersive Synths",
+        "Anatomical Genitals for Nick and Gen 2 Synths.",
+        "",
+        "## Synth genitals",
+        "Nick Valentine and every second-generation synth: an articulated synthetic penis of plated segments over a rigid pod, in the synth's own materials.",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- UAP (the creature animation pack): its creature skeletons carry the genital bones this mesh is weighted to",
+        "- Install after any other mod that replaces the same creature body (UAP included): ours replaces its mesh at the same path.",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}

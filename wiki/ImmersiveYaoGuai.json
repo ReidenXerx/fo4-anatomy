@@ -1,0 +1,37 @@
+{
+  "mod": "ImmersiveYaoGuai",
+  "name": "Immersive Yao Guai - Anatomical Genitals",
+  "version": "1.1.3",
+  "author": "DuduPhudu",
+  "nexus": 111176,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Immersive Yao Guai",
+        "Anatomical Genitals.",
+        "",
+        "## Yao guai genitals",
+        "A furred sheath and scrotum in the bear's own fur, a red penis that slides out when erect. Both yao guai bodies. Penis positions measured from darthroman's creature meshes (credit: darthroman).",
+        "",
+        "## Female yao guai",
+        "Half of the yao guai that spawn are now female: a vulva under the tail with the fur parted around it and three pairs of teats, on both yao guai bodies.",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- Install after any other mod that replaces the same creature body (UAP included): ours replaces its mesh at the same path.",
+        "- RobCo Patcher: it adds the female creatures to the spawn lists. Without it the female models still apply to creatures that are already female, but no new females spawn.",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "mod": "ImmersiveDeathclaws",
+  "name": "Immersive Deathclaws - Anatomical Genitals",
+  "version": "1.0.3",
+  "author": "DuduPhudu",
+  "nexus": 111181,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Immersive Deathclaws",
+        "Anatomical Genitals.",
+        "",
+        "## Deathclaw genitals",
+        "Males: a reptilian vent in seamless deathclaw skin; erect, a ribbed, scaly penis everts from it, scales at the root turning to dark flesh at the head. Females: vent lips with a red interior. Albino, alpha, savage, glowing, matriarch and chameleon deathclaws keep their own colours. Penis positions measured from UAP's meshes (credit: UAP).",
+        "",
+        "See [[install]] for what it needs and how it installs."
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": [
+        "# Installing",
+        "- Anatomy Deathclaws.esp: this mod's own plugin (light)",
+        "- UAP's Deathclaw_nude.esp: optional - when it is active, this installer picks the build that loads after it and replaces its deathclaw penis",
+        "- Install with Vortex or MO2; manual installs are not supported.",
+        "",
+        "> Bugs go to the Bugs tab of the mod page."
+      ]
+    }
+  ]
+}
