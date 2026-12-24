@@ -62,11 +62,24 @@ PHYSICS_KNOBS = [
 ]
 
 
+NPC_RANGE_KEY = 'iNpcRange'
+NPC_RANGE_OPTIONS = ['15 m', '25 m']
+NPC_RANGE_DEFAULT = 1   # 25 m (Watcher 12-24: closest to the old fixed ~29 m)
+
+
 def physics_page():
     content = [{'type': 'text', 'text': 'How the body moves. 1 is the physics preset as it is. A change applies as '
                                         'soon as you close the menu, on everyone the preset moves. The genitals are '
                                         'not affected.'}]
     ini = {}
+    # 12-24 (Dudu via Watcher: "On MCM user can pick tier they want, 15 or 25"): how far NPC physics runs. The engine
+    # reads [Physics] iNpcRange (config.cpp ReadNpcRange: 0 = 15 m, 1 = 25 m); the options' order IS that index
+    content.append({'type': 'section', 'text': 'Nearby people'})
+    ini.setdefault(PHYSICS_SECTION, {})[NPC_RANGE_KEY] = str(NPC_RANGE_DEFAULT)
+    content.append({'type': 'dropdown', 'id': f'{NPC_RANGE_KEY}:{PHYSICS_SECTION}', 'text': 'Physics range',
+                    'help': 'How far from you other people get body physics. Past it their bodies just follow the '
+                            'animation. 15 m costs less in crowded places like Diamond City. You always have physics.',
+                    'valueOptions': {'sourceType': 'ModSettingInt', 'options': NPC_RANGE_OPTIONS}})
     for part, title in PHYSICS_PARTS:
         content.append({'type': 'section', 'text': title})
         for knob, label, help_, lo, hi in PHYSICS_KNOBS:
